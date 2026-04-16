@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Приглашение на свадьбу — Виктор и Мария</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Шрифты в стиле WeddingPost -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #1b1c29;
+      --bg-card: #ffffff;
+      --bg-inner: #f8f6f2;
+      --accent: #33313b;
+      --accent-soft: #b59476;
+      --text-main: #36312c;
+      --text-muted: #7e746a;
+      --border-soft: rgba(0,0,0,0.05);
+      --radius-card: 26px;
+      --radius-inner: 22px;
+      --shadow-card: 0 20px 60px rgba(0,0,0,0.4);
+      --shadow-soft: 0 10px 26px rgba(0,0,0,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Внешняя рамка телефона */
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 10px;
+    }
+
+    .device {
+      max-width: 480px;
+      width: 100%;
+      border-radius: 40px;
+      background: #fdfbf7;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.04), 0 24px 80px rgba(0,0,0,0.65);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .device-top-bar {
+      height: 40px;
+      background: #5d5f6f;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      color: #f4f3f6;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .device-top-bar span {
+      opacity: 0.9;
+    }
+
+    .device-screen {
+      background: #f3f1ec;
+      padding: 18px 0 26px;
+      overflow-y: auto;
+      max-height: calc(100vh - 56px);
+    }
+
+    /* Фон с паттерном */
+    .pattern-wrap {
+      background-image:
+        radial-gradient(circle at 0 0, rgba(255,255,255,0.7), transparent 60%),
+        url("https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: auto, 320px;
+      background-repeat: repeat, repeat-y;
+      background-position: 0 0, center top;
+      padding: 14px 14px 24px;
+    }
+
+    .card-main {
+      border-radius: var(--radius-card);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-inner {
+      margin: 18px;
+      border-radius: var(--radius-inner);
+      background: var(--bg-inner);
+      padding: 22px 20px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Верхний экран: имена и дата */
+    .hero-top {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .hero-top-kicker {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #555057;
+      font-weight: 600;
+    }
+
+    .hero-names {
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .hero-names span.and {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      text-transform: none;
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0;
+      margin: 2px 0;
+    }
+
+    .hero-date-row {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      align-items: center;
+      font-family: "Playfair Display", serif;
+      margin-bottom: 18px;
+    }
+
+    .hero-date-big {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .hero-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .hero-quote {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-countdown {
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 16px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8b8781;
+      margin-bottom: 8px;
+    }
+
+    .countdown-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-family: "Playfair Display", serif;
+      color: var(--accent);
+    }
+
+    .countdown-item strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .countdown-item span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Блок приглашения */
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .text-center { text-align: center; }
+
+    .p {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .p + .p { margin-top: 4px; }
+
+    .signature {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 19px;
+      margin-top: 16px;
+      text-align: center;
+      color: var(--accent-soft);
+    }
+
+    /* Подтверждение + палитра */
+    .confirm-block {
+      margin-top: 26px;
+      padding: 16px 14px 18px;
+      background: #f5f3ee;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .confirm-title {
+      font-family: "Playfair Display", serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .confirm-deadline {
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .palette-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 10px;
+    }
+
+    .palette-image {
+      margin: 12px auto 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      border: 1px solid rgba(0,0,0,0.08);
+      max-width: 280px;
+    }
+
+    .palette-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .dress-examples {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dress-example {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e0ddd7;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+
+    .dress-example img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dress-example-caption {
+      font-size: 11px;
+      text-align: center;
+      padding: 4px 6px 6px;
+      color: var(--text-muted);
+    }
+
+    .btn-main {
+      display: block;
+      width: 100%;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      border: none;
+      background: #777777;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+    }
+
+    .btn-main:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+
+    /* Опрос */
+    .survey-wrapper {
+      margin: 26px -20px 0;
+      padding: 14px 20px 18px;
+      background: #f4f7fb;
+      border-top: 4px solid #f46b45;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .survey-intro {
+      font-size: 13px;
+      text-align: center;
+      color: #444;
+    }
+
+    .survey-intro strong {
+      font-weight: 600;
+    }
+
+    .survey {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .survey h4 {
+      margin: 10px 0 6px;
+      font-weight: 600;
+    }
+
+    .survey label {
+      display: block;
+      margin: 2px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .survey input[type="radio"] {
+      margin-right: 6px;
+    }
+
+    .survey input[type="checkbox"] {
+      margin-right: 6px;
+    }
+
+    .survey-live-summary {
+      margin: 8px 0 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.7);
+      font-size: 12px;
+      color: var(--text-muted);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    /* Расписание */
+    .schedule {
+      margin-top: 24px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .schedule-time {
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      color: var(--accent);
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .schedule-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .schedule-place {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .schedule-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Карта */
+    .map-wrap {
+      margin-top: 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .map-note {
+      font-size: 11px;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Низ */
+    .footer-note {
+      margin-top: 20px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Музыка */
+    .music-block {
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .music-button {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+    }
+
+    .music-button span.note {
+      font-size: 14px;
+    }
+
+    /* Появление */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 520px) {
+      .device { border-radius: 28px; }
+      .device-screen { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <div class="device">
+    <div class="device-top-bar">
+      <span>Приглашение</span>
+    </div>
+    <div class="device-screen">
+      <div class="pattern-wrap">
+        <div class="card-main reveal">
+          <div class="card-inner">
+
+            <!-- Музыка вверху -->
+            <div class="music-block">
+              <div>Вы можете прослушать музыку в фоновом режиме.</div>
+              <button class="music-button" type="button" onclick="toggleMusic()">
+                <span class="note">♪</span>
+                <span id="music-button-label">Включить музыку</span>
+              </button>
+              <!-- Файл музыки music.mp3 лежит рядом с index.html -->
+              <audio id="bg-music" preload="auto">
+                <source src="music.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+
+            <!-- ВЕРХНИЙ ЭКРАН -->
+            <section class="hero-top" id="top">
+              <div class="hero-top-kicker">мы приглашаем вас на нашу свадьбу</div>
+              <div class="hero-names">
+                Виктор
+                <span class="and">и</span>
+                Мария
+              </div>
+
+              <div class="hero-date-row">
+                <div class="hero-photo">
+                  <!-- Верхнее (ч/б) фото -->
+                  <img src="photo-top.png" alt="Мы">
+                </div>
+                <div class="hero-date-big">
+                  <span>26</span>
+                  <span>09</span>
+                  <span>26</span>
+                </div>
+              </div>
+
+              <div class="hero-countdown">
+                <div class="countdown-label">до свадьбы осталось</div>
+                <div class="countdown-row" id="countdown">
+                  <div class="countdown-item">
+                    <strong id="cd-weeks">–</strong>
+                    <span>недель</span>
+                  </div>
+                  <div class="countdown-item">
+                    <strong id="cd-days">–</strong>
+                    <span>дней</span>
+                  </div>
+                  <div class="countdown-item">
+                    <strong id="cd-hours">–</strong>
+                    <span>часов</span>
+                  </div>
+                  <div class="countdown-item">
+                    <strong id="cd-minutes">–</strong>
+                    <span>минут</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ОСНОВНОЕ ПРИГЛАШЕНИЕ -->
+            <section class="section" id="invitation">
+              <h2 class="section-title">Дорогой гость!</h2>
+              <p class="section-subtitle">
+                Мы рады сообщить Вам, что 26.09.2026 состоится самое главное торжество в нашей жизни – день нашей свадьбы!
+              </p>
+              <p class="p text-center">
+                Приглашаем Вас разделить с нами радость этого незабываемого дня.
+              </p>
+
+              <div class="hero-photo" style="margin-top:14px;">
+                <!-- Основное цветное фото -->
+                <img src="photo-main.png" alt="Мы">
+              </div>
+
+              <p class="hero-quote">
+                Там, где поселилась любовь, расцвела радость.
+              </p>
+            </section>
+
+            <!-- ПОДТВЕРЖДЕНИЕ + ПАЛИТРА -->
+            <section class="section" id="confirm">
+              <div class="confirm-block">
+                <p class="p text-center">
+                  Ваше присутствие в день нашей свадьбы – самый значимый подарок для нас!
+                </p>
+                <p class="p text-center">
+                  Мы понимаем, что дарить цветы на свадьбу – это традиция, но мы не сможем насладиться их красотой в полной мере…
+                  Будем рады любой другой альтернативе (вино игристое, виски или в денежном эквиваленте).
+                </p>
+
+                <div style="margin-top:12px;">
+                  <div class="confirm-title">ПОДТВЕРЖДЕНИЕ</div>
+                  <p class="confirm-deadline">
+                    Пожалуйста, подтвердите свое присутствие до <strong>26.08.2026</strong>
+                  </p>
+                  <div class="signature">Ждём Вас!</div>
+                </div>
+
+                <p class="p text-center" style="margin-top:14px;">
+                  Будем благодарны, если при выборе нарядов на наше торжество вы придержитесь следующей палитры:
+                </p>
+                <div class="palette-image">
+                  <img src="palette.jpg" alt="Палитра торжества">
+                </div>
+
+                <div class="dress-examples">
+                  <!-- ЗДЕСЬ МОЖНО ЗАМЕНИТЬ src НА ВАШИ ПРИМЕРЫ ОБРАЗОВ -->
+                  <div class="dress-example">
+                    <img src="dress-women.png" alt="Пример женского образа">
+                    <div class="dress-example-caption">Пример женского образа</div>
+                  </div>
+                  <div class="dress-example">
+                    <img src="dress-men.png" alt="Пример мужского образа">
+                    <div class="dress-example-caption">Пример мужского образа</div>
+                  </div>
+                </div>
+
+                <button class="btn-main" onclick="document.getElementById('survey').scrollIntoView({behavior:'smooth'})">
+                  ✓ Подтвердить
+                </button>
+              </div>
+            </section>
+
+            <!-- ОПРОС -->
+            <section class="section" id="survey">
+              <div class="survey-wrapper">
+                <div class="survey-intro">
+                  Пожалуйста, ответьте на вопросы, которые для вас подготовили
+                  <strong>Жених и Невеста</strong>, а затем укажите своё имя и фамилию.
+                </div>
+
+                <form class="survey" action="https://formspree.io/f/mwvrnewk" method="POST">
+                  <h4>Ваше имя и фамилия (можно указать пару)</h4>
+                  <label>
+                    <input type="text" name="guest_name" required placeholder="Например: Иван и Дарья Ивановы" style="width:100%; padding:6px 8px; border-radius:10px; border:1px solid rgba(0,0,0,0.18); margin-top:4px; margin-bottom:8px;">
+                  </label>
+
+                  <h4>Какой алкоголь будете пить? (можно выбрать несколько вариантов)</h4>
+                  <label><input type="checkbox" name="alco" value="Вино белое (полусладкое)">Вино белое (полусладкое)</label>
+                  <label><input type="checkbox" name="alco" value="Вино красное (полусладкое)">Вино красное (полусладкое)</label>
+                  <label><input type="checkbox" name="alco" value="Водочка">Водочка</label>
+                  <label><input type="checkbox" name="alco" value="Алкоголь пить не буду">Алкоголь пить не буду</label>
+                  <div class="survey-live-summary" id="alco-preview">Выбранные напитки: пока ничего не выбрано</div>
+
+                  <h4>Будете ли вы с парой?</h4>
+                  <label><input type="radio" name="pair" value="solo">Приду один/одна</label>
+                  <label><input type="radio" name="pair" value="pair">Приду с парой</label>
+
+                  <h4>Есть ли у вас пищевая аллергия?</h4>
+                  <label><input type="radio" name="allergy" value="no">Нет</label>
+                  <label><input type="radio" name="allergy" value="yes">Да (просьба написать нам лично)</label>
+
+                  <input type="hidden" name="form_source" value="wedding_invite_2026">
+
+                  <button class="btn-main" type="submit" style="margin-top:14px;">Отправить ответы</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- РАСПИСАНИЕ И КАРТА -->
+            <section class="section" id="schedule">
+              <h2 class="section-title">Свадебное расписание</h2>
+
+              <div class="schedule">
+                <div class="schedule-row">
+                  <div class="schedule-time">11:20</div>
+                  <div>
+                    <div class="schedule-title">Торжественная регистрация</div>
+                    <div class="schedule-place">Просп. Маршала Жукова, 121</div>
+                  </div>
+                </div>
+
+                <div class="schedule-row">
+                  <div class="schedule-time">12:20</div>
+                  <div>
+                    <div class="schedule-title">Фотосессия / фуршет</div>
+                    <div class="schedule-place">Предусмотрен трансфер</div>
+                    <div class="schedule-desc">
+                      По завершении церемонии будем рады запечатлеть этот момент вместе с вами на фото,
+                      а затем приглашаем в ресторан на приветственный фуршет.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="schedule-row">
+                  <div class="schedule-time">15:00</div>
+                  <div>
+                    <div class="schedule-title">Праздничный банкет</div>
+                    <div class="schedule-place">Просп. Маршала Жукова, 71</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="map-wrap">
+                <!-- Яндекс.Карта с точкой сбора по координатам 48.742977, 44.488993 -->
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=44.488993%2C48.742977&z=16&pt=44.488993,48.742977,pm2rdm"
+                        width="100%" height="260" frameborder="0" allowfullscreen>
+                </iframe>
+              </div>
+              <div class="map-note">
+                Карта показывает точку сбора гостей по адресу ваших координат 48.742977, 44.488993.
+              </div>
+            </section>
+
+            <div class="footer-note">
+              С любовью ждём вас на нашей свадьбе. Виктор и Мария.
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Счётчик до даты
+  (function initCountdown() {
+    const targetDate = new Date("2026-09-26T11:20:00+03:00").getTime();
+
+    const weeksEl   = document.getElementById("cd-weeks");
+    const daysEl    = document.getElementById("cd-days");
+    const hoursEl   = document.getElementById("cd-hours");
+    const minutesEl = document.getElementById("cd-minutes");
+
+    function update() {
+      const now = Date.now();
+      let diff = targetDate - now;
+      if (diff <= 0) {
+        weeksEl.textContent = "0";
+        daysEl.textContent = "0";
+        hoursEl.textContent = "0";
+        minutesEl.textContent = "0";
+        return;
+      }
+      const sec   = Math.floor(diff / 1000);
+      const days  = Math.floor(sec / 86400);
+      const weeks = Math.floor(days / 7);
+      const remDays = days % 7;
+      const hours = Math.floor((sec % 86400) / 3600);
+      const mins  = Math.floor((sec % 3600) / 60);
+
+      weeksEl.textContent   = String(weeks);
+      daysEl.textContent    = String(remDays);
+      hoursEl.textContent   = String(hours).padStart(2,"0");
+      minutesEl.textContent = String(mins).padStart(2,"0");
+    }
+
+    update();
+    setInterval(update, 60000); // раз в минуту достаточно
+  })();
+
+  // Плавное появление блоков
+  (function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => io.observe(el));
+  })();
+
+  // Музыка (проигрывание локального файла music.mp3)
+  function toggleMusic() {
+    const audio = document.getElementById("bg-music");
+    const label = document.getElementById("music-button-label");
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play().then(() => {
+        if (label) label.textContent = "Выключить музыку";
+      }).catch(() => {
+        // если браузер запретил автостарт, просто ничего не делаем
+      });
+    } else {
+      audio.pause();
+      if (label) label.textContent = "Включить музыку";
+    }
+  }
+
+  // Показываем выбранные напитки сразу в форме
+  (function initSurveyPreview() {
+    const checkboxes = document.querySelectorAll('input[name="alco"][type="checkbox"]');
+    const preview = document.getElementById("alco-preview");
+    if (!checkboxes.length || !preview) return;
+
+    function updatePreview() {
+      const selected = Array.from(checkboxes)
+        .filter(item => item.checked)
+        .map(item => item.value);
+      preview.textContent = selected.length
+        ? "Выбранные напитки: " + selected.join(", ")
+        : "Выбранные напитки: пока ничего не выбрано";
+    }
+
+    checkboxes.forEach(item => item.addEventListener("change", updatePreview));
+    updatePreview();
+  })();
+</script>
+</body>
+</html>
